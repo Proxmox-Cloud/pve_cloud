@@ -9,7 +9,6 @@
     - parse_cluster_secrets
   become: true
   vars:
-    mirror_proxmox_repositories: false
     # for selecting helm version to dl
     arch_mapping:
       x86_64: "amd64"
@@ -273,7 +272,7 @@
           - pve-no-subscription
         mirror_filter: ""
         mirror_sources: false
-      when: mirror_proxmox_repositories
+      when: mirror_proxmox_repositories is defined and mirror_proxmox_repositories
 
     - name: configure proxmox ceph-squid mirror
       include_role:
@@ -286,7 +285,7 @@
           - main
         mirror_filter: ""
         mirror_sources: false
-      when: mirror_proxmox_repositories
+      when: mirror_proxmox_repositories is defined and mirror_proxmox_repositories
 
 - name: Configure mirror vm
   hosts: qemus
