@@ -110,6 +110,12 @@
         dest: /opt/docker.asc
         mode: '0644'
 
+    - name: Download pve bookworm key
+      ansible.builtin.get_url:
+        url: "http://download.proxmox.com/debian/proxmox-release-bookworm.gpg"
+        dest: /opt/proxmox-release-bookworm.gpg
+        mode: '0644'
+
     - name: Write kea key
       copy:
         src: kea-2-6.asc
@@ -130,6 +136,7 @@
         - docker.asc
         - DATADOG_APT_KEY_CURRENT.public
         - kea-2-6.asc
+        - proxmox-release-bookworm.gpg
 
     - name: import ubuntu security keys
       command: gpg --no-default-keyring --keyring trustedkeys.gpg --keyserver keyserver.ubuntu.com --recv-keys 54404762BBB6E853
