@@ -751,10 +751,11 @@ Ubuntu for example wont work if you set the cloud init user to admin.
 
 **Description:** Variables that will be applied set for all qemus vms.
 
-| Property                                                          | Pattern | Type    | Deprecated | Definition | Title/Description                                                                          |
-| ----------------------------------------------------------------- | ------- | ------- | ---------- | ---------- | ------------------------------------------------------------------------------------------ |
-| - [use_pxc_aptly_mirror](#qemu_global_vars_use_pxc_aptly_mirror ) | No      | boolean | No         | -          | Set this to false to disable using the central proxmox cloud apt mirror. Defaults to true. |
-| - [](#qemu_global_vars_additionalProperties )                     | No      | object  | No         | -          | -                                                                                          |
+| Property                                                                      | Pattern | Type    | Deprecated | Definition | Title/Description                                                                                          |
+| ----------------------------------------------------------------------------- | ------- | ------- | ---------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| - [use_pxc_aptly_mirror](#qemu_global_vars_use_pxc_aptly_mirror )             | No      | boolean | No         | -          | Set this to false to disable using the central proxmox cloud apt mirror. Defaults to true.                 |
+| - [install_prom_node_exporter](#qemu_global_vars_install_prom_node_exporter ) | No      | boolean | No         | -          | Installs the prometheus nodeexporter and auto discovery it for monitoring via terraform. Defaults to true! |
+| - [](#qemu_global_vars_additionalProperties )                                 | No      | object  | No         | -          | -                                                                                                          |
 
 ### <a name="qemu_global_vars_use_pxc_aptly_mirror"></a>66.1. Property `VM Inventory > qemu_global_vars > use_pxc_aptly_mirror`
 
@@ -764,6 +765,15 @@ Ubuntu for example wont work if you set the cloud init user to admin.
 | **Required** | No        |
 
 **Description:** Set this to false to disable using the central proxmox cloud apt mirror. Defaults to true.
+
+### <a name="qemu_global_vars_install_prom_node_exporter"></a>66.2. Property `VM Inventory > qemu_global_vars > install_prom_node_exporter`
+
+|              |           |
+| ------------ | --------- |
+| **Type**     | `boolean` |
+| **Required** | No        |
+
+**Description:** Installs the prometheus nodeexporter and auto discovery it for monitoring via terraform. Defaults to true!
 
 ## <a name="acme_staging"></a>67. Property `VM Inventory > acme_staging`
 
