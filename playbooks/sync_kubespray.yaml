@@ -662,31 +662,34 @@
             image_name: sig-storage/csi-node-driver-registrar
             image_version: v2.13.0
 
-        # nginx ingress chart + images
-        - name: mirror nginx-ingress chart
-          include_role:
-            name: pxc.cloud.mirror_helm_chart
-          vars:
-            helm_repository_url: https://kubernetes.github.io/ingress-nginx
-            helm_repository_name: nginx
-            helm_chart_name: ingress-nginx
-            helm_chart_version: 4.14.0
+        - name: deploy nginx-ingress (deprecated)
+          when: deploy_nginx_ingress is not defined or deploy_nginx_ingress
+          block:
+            # nginx ingress chart + images
+            - name: mirror nginx-ingress chart
+              include_role:
+                name: pxc.cloud.mirror_helm_chart
+              vars:
+                helm_repository_url: https://kubernetes.github.io/ingress-nginx
+                helm_repository_name: nginx
+                helm_chart_name: ingress-nginx
+                helm_chart_version: 4.14.0
 
-        - name: mirror nginx-ingress image
-          include_role:
-            name: pxc.cloud.mirror_container_image
-          vars:
-            image_registry: registry.k8s.io
-            image_name: ingress-nginx/controller
-            image_version: v1.14.0
+            - name: mirror nginx-ingress image
+              include_role:
+                name: pxc.cloud.mirror_container_image
+              vars:
+                image_registry: registry.k8s.io
+                image_name: ingress-nginx/controller
+                image_version: v1.14.0
 
-        - name: mirror nginx-ingress image
-          include_role:
-            name: pxc.cloud.mirror_container_image
-          vars:
-            image_registry: registry.k8s.io
-            image_name: ingress-nginx/kube-webhook-certgen
-            image_version: v1.6.4
+            - name: mirror nginx-ingress image
+              include_role:
+                name: pxc.cloud.mirror_container_image
+              vars:
+                image_registry: registry.k8s.io
+                image_name: ingress-nginx/kube-webhook-certgen
+                image_version: v1.6.4
 
         # mirror openebs
         - name: mirror openebs chart
